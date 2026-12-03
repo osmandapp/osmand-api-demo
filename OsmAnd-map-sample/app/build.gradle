@@ -163,6 +163,8 @@ dependencies {
 
 	implementation("androidx.sqlite:sqlite:2.3.1")
 	implementation("androidx.sqlite:sqlite-framework:2.3.1")
+	// OsmAnd-shared needs it at runtime; the OsmAnd AAR does not bundle it (osmandapp/OsmAnd#26389)
+	implementation("net.sf.kxml:kxml2:2.3.0")
 	implementation 'com.facebook.shimmer:shimmer:0.5.0@aar'
 
 	coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
