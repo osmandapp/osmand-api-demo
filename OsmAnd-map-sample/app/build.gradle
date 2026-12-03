@@ -113,6 +113,10 @@ dependencies {
 	implementation 'androidx.preference:preference:1.1.0'
 	implementation 'androidx.lifecycle:lifecycle-process:2.6.0'
 	implementation "androidx.activity:activity:1.10.1"
+	// OsmandApplication uses Compose; keep the BOM in step with OsmAnd/build-common.gradle
+	implementation platform('androidx.compose:compose-bom:2026.06.00')
+	implementation 'androidx.compose.ui:ui'
+	implementation 'androidx.compose.material3:material3'
 
 	implementation group: 'commons-logging', name: 'commons-logging', version: '1.2'
 	implementation 'commons-codec:commons-codec:1.11'
@@ -159,6 +163,8 @@ dependencies {
 
 	implementation("androidx.sqlite:sqlite:2.3.1")
 	implementation("androidx.sqlite:sqlite-framework:2.3.1")
+	// OsmAnd-shared needs it at runtime; the OsmAnd AAR does not bundle it (osmandapp/OsmAnd#26389)
+	implementation("net.sf.kxml:kxml2:2.3.0")
 	implementation 'com.facebook.shimmer:shimmer:0.5.0@aar'
 
 	coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.3")
