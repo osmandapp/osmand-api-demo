@@ -56,9 +56,9 @@ public class PointsOnMapActivity extends OsmandActionBarActivity {
 		toolbar.setNavigationOnClickListener(v -> onBackPressed());
 
 		CompoundButton openglSwitch = findViewById(R.id.opengl_switch);
-		openglSwitch.setChecked(app.getSettings().USE_OPENGL_RENDER.get());
+		openglSwitch.setChecked(app.getSettings().isOpenGlRendererEnabled());
 		openglSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-			app.getSettings().USE_OPENGL_RENDER.set(isChecked);
+			app.getSettings().setOpenGlRendererEnabled(isChecked);
 			RestartActivity.doRestart(this);
 		});
 
